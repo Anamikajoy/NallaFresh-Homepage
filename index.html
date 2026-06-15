@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NallaFresh — Fresh Groceries Delivered in Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+    --green:#064E3B;
+    --green-dark:#022C22;
+    --green-50:#ECFDF5;
+
+    --orange:#D4A017;      /* Gold Accent */
+    --orange-50:#FFF8E1;
+
+    --ink:#1F2937;
+    --ink-soft:#6B7280;
+    --border:#E5E7EB;
+    --white:#FFFCF2;
+
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+
+    --shadow-sm:0 2px 8px rgba(6,78,59,.08);
+    --shadow-md:0 8px 24px rgba(6,78,59,.12);
+    --shadow-lg:0 20px 48px rgba(6,78,59,.18);
+}  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{font-family:'Sora',sans-serif;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+
+  /* ============ HEADER ============ */
+  .topbar{
+    background:var(--green-dark);
+    color:#fff;
+    font-size:13px;
+    padding:8px 0;
+    text-align:center;
+    letter-spacing:.3px;
+  }
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-row{
+    display:flex;align-items:center;gap:24px;
+    padding:16px 24px;max-width:1280px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Sora',sans-serif;font-weight:800;font-size:24px;
+    color:var(--green-dark);flex-shrink:0;
+  }
+  .logo .dot{color:var(--orange);}
+  .logo-mark{
+    width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:18px;box-shadow:var(--shadow-sm);
+  }
+  .search-bar{
+    flex:1;max-width:480px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    background:var(--green-50);
+    border:1px solid #DCFCE7;
+    border-radius:999px;padding:11px 20px;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .search-bar:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.12);}
+  .search-bar i{color:var(--green-dark);font-size:15px;}
+  .search-bar input{
+    border:none;background:none;outline:none;
+    font-size:14px;width:100%;color:var(--ink);font-family:'Inter',sans-serif;
+  }
+  .search-bar input::placeholder{color:#9CA3AF;}
+  nav.main-links{display:flex;gap:28px;flex-shrink:0;}
+  nav.main-links a{
+    font-size:14.5px;font-weight:600;color:var(--ink);
+    position:relative;padding:6px 0;transition:color .2s;
+  }
+  nav.main-links a:hover{color:var(--green-dark);}
+  nav.main-links a.active{color:var(--green-dark);}
+  nav.main-links a.active::after{
+    content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;
+    background:var(--orange);border-radius:2px;
+  }
+  .header-actions{display:flex;align-items:center;gap:18px;flex-shrink:0;}
+  .location-pill{
+    display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+    color:var(--green-dark);cursor:pointer;white-space:nowrap;
+  }
+  .location-pill i.fa-chevron-down{font-size:10px;color:#9CA3AF;margin-left:2px;}
+  .location-pill .sub{display:block;font-size:11px;font-weight:400;color:var(--ink-soft);}
+  .icon-btn{
+    position:relative;width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--green-50);color:var(--green-dark);font-size:17px;
+    transition:background .2s, transform .2s;
+  }
+  .icon-btn:hover{background:#DCFCE7;transform:translateY(-2px);}
+  .badge{
+    position:absolute;top:-4px;right:-4px;
+    background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;
+    width:19px;height:19px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid #fff;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:700;font-size:14.5px;border-radius:999px;
+    padding:13px 28px;transition:transform .2s, box-shadow .2s, background .2s;
+    font-family:'Sora',sans-serif;
+  }
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(34,197,94,.32);}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,128,61,.35);}
+  .btn-outline{background:#fff;color:var(--green-dark);border:1.5px solid var(--green);}
+  .btn-outline:hover{background:var(--green-50);transform:translateY(-2px);}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.32);}
+  .btn-orange:hover{background:#EA580C;transform:translateY(-2px);}
+  .btn-sm{padding:8px 18px;font-size:13px;}
+
+  /* ============ HERO ============ */
+  .hero{
+    background:linear-gradient(180deg,var(--green-50) 0%, #fff 75%);
+    padding:64px 0 40px;overflow:hidden;position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid #DCFCE7;color:var(--green-dark);
+    font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;
+    margin-bottom:20px;box-shadow:var(--shadow-sm);
+  }
+  .eyebrow .pulse{
+    width:8px;height:8px;border-radius:50%;background:var(--green);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}50%{box-shadow:0 0 0 6px rgba(34,197,94,0);}}
+  .hero h1{
+    font-size:54px;line-height:1.12;font-weight:800;letter-spacing:-1px;
+    color:var(--ink);margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--green-dark);position:relative;}
+  .hero h1 .accent-orange{color:var(--orange);}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);line-height:1.7;max-width:520px;margin-bottom:32px;}
+  .hero-cta{display:flex;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:36px;}
+  .hero-stats div strong{display:block;font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--green-dark);}
+  .hero-stats div span{font-size:13px;color:var(--ink-soft);}
+
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:520px;}
+  .hero-blob{
+    position:absolute;width:440px;height:440px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #DCFCE7 0%, var(--green-50) 70%);
+  }
+  .hero-img-main{
+    width:380px;height:380px;border-radius:50%;object-fit:cover;
+    border:8px solid #fff;box-shadow:var(--shadow-lg);position:relative;z-index:2;
+  }
+  .float-card{
+    position:absolute;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.6);border-radius:var(--radius-md);
+    padding:14px 18px;box-shadow:var(--shadow-md);z-index:3;
+    display:flex;align-items:center;gap:12px;
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .float-1{top:18px;left:-10px;animation-delay:0s;}
+  .float-2{bottom:60px;right:-20px;animation-delay:1.2s;}
+  .float-3{bottom:-10px;left:40px;animation-delay:2.4s;}
+  .float-card .ic{
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:#fff;flex-shrink:0;
+  }
+  .ic-green{background:var(--green);}
+  .ic-orange{background:var(--orange);}
+  .float-card .t1{font-size:13px;font-weight:700;color:var(--ink);}
+  .float-card .t2{font-size:11.5px;color:var(--ink-soft);}
+
+  /* ============ SECTION HEADINGS ============ */
+  section{padding:72px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:40px;gap:24px;flex-wrap:wrap;
+  }
+  .section-tag{
+    font-size:13px;font-weight:700;color:var(--orange);
+    text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:block;
+  }
+  .section-head h2{font-size:34px;font-weight:800;letter-spacing:-.5px;}
+  .section-head p{color:var(--ink-soft);font-size:15px;margin-top:8px;max-width:480px;}
+  .view-all{
+    font-weight:700;font-size:14px;color:var(--green-dark);
+    display:flex;align-items:center;gap:6px;white-space:nowrap;transition:gap .2s;
+  }
+  .view-all:hover{gap:10px;}
+
+  /* ============ CATEGORIES ============ */
+  .cat-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .cat-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:28px 20px;text-align:center;transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent;}
+  .cat-icon{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;
+  }
+  .cat-card h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+  .cat-card span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ============ FLASH DEALS ============ */
+  .deals{background:var(--green-50);}
+  .deal-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:36px;flex-wrap:wrap;gap:20px;
+  }
+  .deal-header-left .section-tag{margin-bottom:6px;}
+  .countdown{display:flex;gap:10px;align-items:center;}
+  .countdown .label{font-size:13px;font-weight:700;color:var(--ink-soft);margin-right:6px;}
+  .cd-box{
+    background:var(--ink);color:#fff;border-radius:10px;
+    padding:10px 14px;text-align:center;min-width:54px;
+    box-shadow:var(--shadow-sm);
+  }
+  .cd-box strong{display:block;font-family:'Sora',sans-serif;font-size:20px;font-weight:800;}
+  .cd-box span{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:1px;}
+  .cd-sep{font-size:20px;font-weight:800;color:var(--ink-soft);}
+
+  .product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .product-grid.featured{grid-template-columns:repeat(4,1fr);}
+  .product-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);
+    overflow:hidden;transition:transform .25s, box-shadow .25s;position:relative;
+    display:flex;flex-direction:column;
+  }
+  .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+  .product-img-wrap{position:relative;aspect-ratio:1/1;overflow:hidden;background:#F9FAFB;}
+  .product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .product-card:hover .product-img-wrap img{transform:scale(1.07);}
+  .discount-badge{
+    position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;
+    font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;
+    box-shadow:var(--shadow-sm);
+  }
+  .wish-btn{
+    position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-soft);
+    font-size:14px;transition:color .2s, transform .2s;
+  }
+  .wish-btn:hover{color:var(--orange);transform:scale(1.1);}
+  .product-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .product-cat{font-size:11.5px;color:var(--green-dark);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+  .product-title{font-size:14.5px;font-weight:700;line-height:1.4;}
+  .product-rating{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-soft);}
+  .product-rating i{color:#FBBF24;font-size:12px;}
+  .product-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;}
+  .price-now{font-family:'Sora',sans-serif;font-weight:800;font-size:18px;color:var(--ink);}
+  .price-old{font-size:12.5px;color:#9CA3AF;text-decoration:line-through;margin-left:6px;}
+  .add-btn{
+    width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+    transition:background .2s, transform .2s;flex-shrink:0;
+  }
+  .add-btn:hover{background:var(--green-dark);transform:scale(1.08) rotate(90deg);}
+
+  /* ============ WHY CHOOSE US ============ */
+  .why{background:#fff;}
+  .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .why-card{
+    text-align:center;padding:32px 20px;border-radius:var(--radius-md);
+    border:1px solid var(--border);transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);background:var(--green-50);border-color:transparent;}
+  .why-icon{
+    width:60px;height:60px;border-radius:50%;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:linear-gradient(135deg,var(--green) 0%, var(--green-dark) 100%);color:#fff;
+    box-shadow:0 8px 20px rgba(34,197,94,.28);
+  }
+  .why-card:nth-child(even) .why-icon{
+    background:linear-gradient(135deg,var(--orange) 0%, #EA580C 100%);
+    box-shadow:0 8px 20px rgba(249,115,22,.28);
+  }
+  .why-card h4{font-size:15.5px;font-weight:700;margin-bottom:8px;}
+  .why-card p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testi{background:var(--green-50);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:#fff;border-radius:var(--radius-md);padding:28px;
+    box-shadow:var(--shadow-sm);border:1px solid var(--border);
+    display:flex;flex-direction:column;gap:16px;transition:transform .25s, box-shadow .25s;
+  }
+  .testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+  .testi-stars{color:#FBBF24;font-size:14px;}
+  .testi-card p.quote{font-size:14.5px;color:var(--ink);line-height:1.75;}
+  .testi-person{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .testi-person img{width:46px;height:46px;border-radius:50%;object-fit:cover;}
+  .testi-person h5{font-size:14px;font-weight:700;}
+  .testi-person span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ============ APP PROMO ============ */
+  .app-promo{
+    background:linear-gradient(135deg, var(--green-dark) 0%, #166534 60%, #14532D 100%);
+    color:#fff;border-radius:32px;margin:0 24px;overflow:hidden;
+  }
+  .app-inner{
+    max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
+    align-items:center;gap:40px;padding:64px 48px;
+  }
+  .app-promo h2{font-size:36px;font-weight:800;letter-spacing:-.5px;margin-bottom:16px;line-height:1.2;}
+  .app-promo p{font-size:15.5px;color:#D1FAE5;line-height:1.7;margin-bottom:28px;max-width:440px;}
+  .app-features{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+  .app-feature{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600;}
+  .app-feature i{
+    width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:13px;flex-shrink:0;
+  }
+  .store-badges{display:flex;gap:14px;}
+  .store-badge{
+    display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 20px;
+    transition:background .2s, transform .2s;
+  }
+  .store-badge:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);}
+  .store-badge i{font-size:24px;}
+  .store-badge .s1{font-size:10px;color:#D1FAE5;display:block;}
+  .store-badge .s2{font-size:15px;font-weight:700;font-family:'Sora',sans-serif;}
+  .app-visual{position:relative;display:flex;justify-content:center;}
+  .phone{
+    width:240px;height:480px;border-radius:36px;background:#0F2818;
+    border:6px solid rgba(255,255,255,.15);box-shadow:0 30px 60px rgba(0,0,0,.35);
+    overflow:hidden;position:relative;
+  }
+  .phone img{width:100%;height:100%;object-fit:cover;opacity:.9;}
+  .phone-glow{
+    position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle, rgba(249,115,22,.25) 0%, transparent 70%);
+    z-index:-1;
+  }
+
+  /* ============ NEWSLETTER ============ */
+  .newsletter{
+    background:#fff;
+  }
+  .news-card{
+    background:var(--orange-50);border:1px solid #FFEDD5;border-radius:var(--radius-lg);
+    padding:56px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+    position:relative;overflow:hidden;
+  }
+  .news-card::before{
+    content:'';position:absolute;width:220px;height:220px;border-radius:50%;
+    background:rgba(249,115,22,.08);top:-80px;right:-60px;
+  }
+  .news-text h2{font-size:30px;font-weight:800;margin-bottom:10px;letter-spacing:-.5px;}
+  .news-text p{font-size:15px;color:var(--ink-soft);max-width:420px;}
+  .news-text .pct{color:var(--orange);font-weight:800;}
+  .news-form{display:flex;gap:10px;position:relative;z-index:1;}
+  .news-form input{
+    border:1.5px solid #FED7AA;border-radius:999px;padding:15px 22px;
+    font-size:14px;width:300px;outline:none;background:#fff;font-family:'Inter',sans-serif;
+    transition:border-color .2s;
+  }
+  .news-form input:focus{border-color:var(--orange);}
+
+  /* ============ FOOTER ============ */
+  footer{background:#0F2818;color:#D1FAE5;padding:64px 0 24px;}
+  .footer-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.3fr;gap:40px;margin-bottom:48px;
+  }
+  .footer-logo{
+    display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:800;
+    font-size:22px;color:#fff;margin-bottom:16px;
+  }
+  .footer-col p{font-size:13.5px;line-height:1.7;color:#A7D9BE;margin-bottom:20px;max-width:280px;}
+  .footer-col h5{
+    font-size:14px;font-weight:700;color:#fff;margin-bottom:18px;
+    text-transform:uppercase;letter-spacing:1px;
+  }
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .footer-col ul a{font-size:13.5px;color:#A7D9BE;transition:color .2s;}
+  .footer-col ul a:hover{color:var(--orange);}
+  .social-row{display:flex;gap:10px;margin-top:4px;}
+  .social-row a{
+    width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;
+    transition:background .2s, transform .2s;
+  }
+  .social-row a:hover{background:var(--green);transform:translateY(-3px);}
+  .payment-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .payment-row span{
+    background:rgba(255,255,255,.07);border-radius:8px;padding:7px 12px;
+    font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;
+  }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    font-size:13px;color:#88B89E;
+  }
+  .footer-bottom a{color:#88B89E;}
+  .footer-bottom a:hover{color:#fff;}
+  .footer-links{display:flex;gap:24px;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1100px){
+    .product-grid{grid-template-columns:repeat(3,1fr);}
+    .product-grid.featured{grid-template-columns:repeat(3,1fr);}
+    .cat-grid{grid-template-columns:repeat(4,1fr);}
+    .why-grid{grid-template-columns:repeat(3,1fr);}
+    .testi-grid{grid-template-columns:repeat(1,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr 1fr;}
+    .footer-grid .footer-col:first-child{grid-column:1/-1;}
+    nav.main-links{display:none;}
+  }
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:380px;order:-1;}
+    .hero h1{font-size:38px;}
+    .app-inner{grid-template-columns:1fr;text-align:center;}
+    .app-features{align-items:center;}
+    .app-feature{text-align:left;}
+    .store-badges{justify-content:center;}
+    .news-card{flex-direction:column;text-align:center;}
+    .news-form{width:100%;}
+    .news-form input{width:100%;flex:1;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .product-grid, .product-grid.featured{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .deal-header{flex-direction:column;align-items:flex-start;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid .footer-col:first-child{grid-column:1/-1;}
+  }
+  @media (max-width:560px){
+    .search-bar{display:none;}
+    .location-pill .sub{display:none;}
+    .header-actions{gap:8px;}
+    .hero-stats{gap:20px;}
+    .hero-stats div strong{font-size:19px;}
+    .section-head h2{font-size:26px;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .cat-card{padding:18px 10px;}
+    .product-grid, .product-grid.featured{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .app-promo{margin:0 12px;border-radius:20px;}
+    .app-inner{padding:40px 24px;}
+    .news-card{padding:32px 24px;}
+    .float-card{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🌱 Free delivery on your first order &nbsp;•&nbsp; Use code <strong>FRESH50</strong> for 50% off</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-row">
+    <a href="#" class="logo"><span class="logo-mark"><i class="fa-solid fa-leaf"></i></span>NallaFresh<span class="dot">.</span></a>
+
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search for fruits, vegetables, snacks..." aria-label="Search products">
+    </div>
+
+    <nav class="main-links">
+      <a href="#" class="active">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#deals">Deals</a>
+      <a href="#featured">Fresh Picks</a>
+      <a href="#why">About Us</a>
+      <a href="#newsletter">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="location-pill">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          Deliver to
+          <span class="sub">Thrissur, Kerala</span>
+        </div>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <button class="icon-btn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+      <button class="icon-btn" aria-label="Cart, 3 items"><i class="fa-solid fa-cart-shopping"></i><span class="badge">3</span></button>
+      <a href="#" class="btn btn-primary btn-sm">Login</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span> Delivering in Thrissur in under 18 minutes</span>
+      <h1>Fresh Groceries Delivered to Your <span class="accent">Doorstep</span> in <span class="accent-orange">Minutes</span></h1>
+      <p class="lead">Farm-fresh fruits, vegetables, dairy products, snacks, and daily essentials at unbeatable prices — handpicked every morning, delivered before your tea gets cold.</p>
+      <div class="hero-cta">
+        <a href="#featured" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
+        <a href="#categories" class="btn btn-outline">Explore Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12K+</strong><span>Daily Orders</span></div>
+        <div><strong>4.9★</strong><span>App Rating</span></div>
+        <div><strong>500+</strong><span>Farm Partners</span></div>
+        <div><strong>18 min</strong><span>Avg Delivery</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-blob"></div>
+      <img class="hero-img-main" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=800&auto=format&fit=crop" alt="Fresh fruits and vegetables basket">
+
+      <div class="float-card float-1">
+        <div class="ic ic-green"><i class="fa-solid fa-truck-fast"></i></div>
+        <div><div class="t1">Order Confirmed</div><div class="t2">Arriving in 14 min</div></div>
+      </div>
+      <div class="float-card float-2">
+        <div class="ic ic-orange"><i class="fa-solid fa-tag"></i></div>
+        <div><div class="t1">50% OFF</div><div class="t2">On first order</div></div>
+      </div>
+      <div class="float-card float-3">
+        <div class="ic ic-green"><i class="fa-solid fa-star"></i></div>
+        <div><div class="t1">4.9 / 5.0</div><div class="t2">42,000+ reviews</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Shop by category</span>
+        <h2>Everything you need, organized</h2>
+        <p>From farm-fresh produce to pantry staples — browse our curated categories.</p>
+      </div>
+      <a href="#" class="view-all">View all categories <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#22C55E,#16A34A)"><i class="fa-solid fa-carrot"></i></div>
+        <h4>Fruits & Vegetables</h4><span>120+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#60A5FA,#3B82F6)"><i class="fa-solid fa-egg"></i></div>
+        <h4>Dairy & Eggs</h4><span>85+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#F97316,#EA580C)"><i class="fa-solid fa-bread-slice"></i></div>
+        <h4>Bakery</h4><span>64+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#A855F7,#9333EA)"><i class="fa-solid fa-bottle-water"></i></div>
+        <h4>Beverages</h4><span>98+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)"><i class="fa-solid fa-cookie-bite"></i></div>
+        <h4>Snacks</h4><span>140+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#06B6D4,#0891B2)"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+        <h4>Household Essentials</h4><span>110+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#16A34A,#15803D)"><i class="fa-solid fa-seedling"></i></div>
+        <h4>Organic Foods</h4><span>72+ items</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#F472B6,#EC4899)"><i class="fa-solid fa-pump-soap"></i></div>
+        <h4>Personal Care</h4><span>95+ items</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH DEALS -->
+<section class="deals" id="deals">
+  <div class="container">
+    <div class="deal-header">
+      <div class="deal-header-left">
+        <span class="section-tag">Limited time</span>
+        <h2 style="font-size:34px;font-weight:800;letter-spacing:-.5px;">⚡ Flash Deals of the Day</h2>
+      </div>
+      <div class="countdown">
+        <span class="label">Ends in</span>
+        <div class="cd-box"><strong>04</strong><span>Hrs</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-box"><strong>23</strong><span>Min</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-box"><strong>57</strong><span>Sec</span></div>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="discount-badge">-32%</span>
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=500&auto=format&fit=crop" alt="Fresh strawberries pack">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Fruits</span>
+          <h4 class="product-title">Fresh Strawberries (250g)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.6 (1.2k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹89</span><span class="price-old">₹129</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="discount-badge">-20%</span>
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=500&auto=format&fit=crop" alt="Fresh whole milk bottle">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Dairy</span>
+          <h4 class="product-title">Farm Fresh Milk (1L)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.9 (3.4k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹56</span><span class="price-old">₹70</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="discount-badge">-25%</span>
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=500&auto=format&fit=crop" alt="Sourdough bread loaf">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Bakery</span>
+          <h4 class="product-title">Artisan Sourdough Loaf</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> 4.3 (892)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹95</span><span class="price-old">₹125</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="discount-badge">-15%</span>
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1610440042657-612c34d95e96?q=80&w=500&auto=format&fit=crop" alt="Bell peppers and capsicum">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Vegetables</span>
+          <h4 class="product-title">Mixed Bell Peppers (500g)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.5 (640)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹64</span><span class="price-old">₹75</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="discount-badge">-18%</span>
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=500&auto=format&fit=crop" alt="Orange juice bottle">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Beverages</span>
+          <h4 class="product-title">Fresh Orange Juice (1L)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.8 (2.1k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹110</span><span class="price-old">₹135</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Hand-picked</span>
+        <h2>Featured Fresh Picks</h2>
+        <p>Our most-loved products this week, chosen for quality and freshness.</p>
+      </div>
+      <a href="#" class="view-all">View all products <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="product-grid featured">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1574226516831-e1dff420e562?q=80&w=500&auto=format&fit=crop" alt="Bunch of bananas">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Fruits</span>
+          <h4 class="product-title">Organic Bananas (1 dozen)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.7 (980)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹48</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=500&auto=format&fit=crop" alt="Avocados on wooden table">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Organic</span>
+          <h4 class="product-title">Hass Avocados (Pack of 4)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.6 (754)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹199</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=500&auto=format&fit=crop" alt="Fresh eggs in carton">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Dairy & Eggs</span>
+          <h4 class="product-title">Free-Range Eggs (12 pcs)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.9 (1.5k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹84</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=500&auto=format&fit=crop" alt="Mixed nuts and dried fruits bowl">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Snacks</span>
+          <h4 class="product-title">Premium Mixed Nuts (400g)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> 4.4 (612)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹349</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1546470427-227cc6da9b94?q=80&w=500&auto=format&fit=crop" alt="Fresh broccoli and leafy greens">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Vegetables</span>
+          <h4 class="product-title">Fresh Broccoli (500g)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.5 (430)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹58</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1571212515416-fef01fc43637?q=80&w=500&auto=format&fit=crop" alt="Greek yogurt cups">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Dairy & Eggs</span>
+          <h4 class="product-title">Greek Yogurt (4-pack)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.8 (1.1k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹160</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1518110925495-9c43d54fda47?q=80&w=500&auto=format&fit=crop" alt="Croissants and pastries">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Bakery</span>
+          <h4 class="product-title">Butter Croissants (Pack of 4)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> 4.2 (380)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹140</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?q=80&w=500&auto=format&fit=crop" alt="Honey jar with dipper">
+        </div>
+        <div class="product-body">
+          <span class="product-cat">Organic</span>
+          <h4 class="product-title">Raw Forest Honey (500g)</h4>
+          <div class="product-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.9 (2.7k)</div>
+          <div class="product-footer">
+            <div><span class="price-now">₹289</span></div>
+            <button class="add-btn" aria-label="Add to cart"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head" style="justify-content:center;text-align:center;">
+      <div style="margin:0 auto;">
+        <span class="section-tag">Why NallaFresh</span>
+        <h2>Built for trust, speed & quality</h2>
+        <p style="margin:8px auto 0;">Every order is handled with the same care we'd want for our own family.</p>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h4>Same Day Delivery</h4>
+        <p>Order before 6 PM and get it delivered the same evening, every time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h4>Farm Fresh Quality</h4>
+        <p>Sourced directly from local farms within 24 hours of harvest.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+        <h4>Best Prices Guaranteed</h4>
+        <p>We match or beat local market prices on everyday essentials.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-rotate-left"></i></div>
+        <h4>Easy Returns</h4>
+        <p>Not satisfied? Get a free pickup and instant refund, no questions asked.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+        <h4>24/7 Customer Support</h4>
+        <p>Our support team is available round the clock to help with anything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Loved by thousands</span>
+        <h2>What our customers say</h2>
+      </div>
+      <a href="#" class="view-all">Read all reviews <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"The vegetables are always crisp and the delivery is honestly faster than I expected. NallaFresh has replaced my weekly market trips completely."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Photo of Ananya Krishnan">
+          <div><h5>Ananya Krishnan</h5><span>Thrissur, Kerala</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="quote">"Great prices and the app makes reordering my weekly essentials so easy. The packaging quality for dairy products is excellent too."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Photo of Rohan Mehta">
+          <div><h5>Rohan Mehta</h5><span>Bengaluru, KA</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+        <p class="quote">"Customer support helped me resolve a missing item issue within minutes and refunded instantly. That kind of service keeps me coming back."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="Photo of Priya Nair">
+          <div><h5>Priya Nair</h5><span>Kochi, Kerala</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP PROMO -->
+<section style="padding:24px 0 72px;">
+  <div class="app-promo">
+    <div class="app-inner">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff;"><span class="pulse" style="background:var(--orange);"></span> Now on iOS & Android</span>
+        <h2>Shop smarter with the NallaFresh app</h2>
+        <p>Track your delivery live, unlock app-only deals, and reorder your essentials in one tap.</p>
+
+        <div class="app-features">
+          <div class="app-feature"><i class="fa-solid fa-percent"></i> Exclusive app-only discounts up to 60%</div>
+          <div class="app-feature"><i class="fa-solid fa-location-arrow"></i> Real-time delivery tracking</div>
+          <div class="app-feature"><i class="fa-solid fa-rotate"></i> One-tap reorder of past purchases</div>
+        </div>
+
+        <div class="store-badges">
+          <a href="#" class="store-badge"><i class="fa-brands fa-apple"></i><div><span class="s1">Download on the</span><span class="s2">App Store</span></div></a>
+          <a href="#" class="store-badge"><i class="fa-brands fa-google-play"></i><div><span class="s1">Get it on</span><span class="s2">Google Play</span></div></a>
+        </div>
+      </div>
+
+      <div class="app-visual">
+        <div class="phone-glow"></div>
+        <div class="phone">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=400&auto=format&fit=crop" alt="NallaFresh mobile app preview showing fresh produce">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <div class="news-card">
+      <div class="news-text">
+        <h2>Get <span class="pct">15% off</span> your first order</h2>
+        <p>Subscribe to our newsletter for fresh deals, seasonal recipes, and early access to flash sales — straight to your inbox.</p>
+      </div>
+      <form class="news-form" onsubmit="return false;">
+        <label for="newsletter-email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
+        <input type="email" id="newsletter-email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-orange">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="footer-logo"><span class="logo-mark"><i class="fa-solid fa-leaf"></i></span>NallaFresh</a>
+        <p>Bringing farm-fresh groceries to your doorstep since 2021. Quality you can taste, prices you'll love.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#deals">Deals</a></li>
+          <li><a href="#featured">Fresh Picks</a></li>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#newsletter">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="#">Fruits & Vegetables</a></li>
+          <li><a href="#">Dairy & Eggs</a></li>
+          <li><a href="#">Bakery</a></li>
+          <li><a href="#">Beverages</a></li>
+          <li><a href="#">Organic Foods</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Customer Service</h5>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>We Accept</h5>
+        <div class="payment-row">
+          <span><i class="fa-brands fa-cc-visa"></i> Visa</span>
+          <span><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+          <span><i class="fa-brands fa-cc-paypal"></i> PayPal</span>
+          <span><i class="fa-solid fa-mobile-screen-button"></i> UPI</span>
+          <span><i class="fa-solid fa-money-bill-wave"></i> COD</span>
+        </div>
+        <h5 style="margin-top:24px;">Help</h5>
+        <ul><li><a href="#"><i class="fa-solid fa-phone"></i>&nbsp; 1800-FRESH-00</a></li></ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 NallaFresh Inc. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
